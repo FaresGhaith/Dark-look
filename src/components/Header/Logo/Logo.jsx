@@ -1,30 +1,44 @@
-import './logo.css'
+import './Logo.css'
 import { IoIosSearch } from "react-icons/io";
 import logo from '../../../assets/images/logo.png'
 import { FaCartPlus } from "react-icons/fa";
-import pro from '../../../assets/images/product/product1-1.jpg'
-import pro2 from '../../../assets/images/product/product2.jpg'
-import pro3 from '../../../assets/images/product/product3.jpg'
 import { MdCancel } from "react-icons/md";
-import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Logo({cart , otherChangeamount , delpro}) {
  const DropCart1 = useRef(null)
+ const [term , setTerm] = useState('')
+ const navegate = useNavigate()
+
  function toggledropcart(){
   DropCart1.current.classList.toggle('open')
+}
+function Search(e){
+  e.preventDefault()
+  const value = term.trim()
+  navegate(value ? `/shop?q=${encodeURIComponent(value)}` : '/shop')
 }
 let total = 0
   return (
     <div className='Logo container'>
       <div className='flex tr justify-content-between py-4 '>
-        <div className=' yh position-relative'>
-        <input type="text" placeholder='Search' className='form-control py-1  border border-secondery rounded-0' />
-        <IoIosSearch className='icon position-absolute top-0 end-0 'style={{transform:'translate(-50% , 50%)'}} />
-        </div>
+        <form className=' yh position-relative' onSubmit={Search}>
+        <input
+          type="text"
+          value={term}
+          onChange={e=>setTerm(e.target.value)}
+          placeholder='Search products'
+          aria-label='Search products'
+          className='form-control py-1  border border-secondery rounded-0'
+        />
+        <button type='submit' aria-label='Search' className='icon position-absolute top-0 end-0 'style={{transform:'translate(-50% , 50%)'}}>
+          <IoIosSearch />
+        </button>
+        </form>
         <div>
           <div>
-            <img src={logo} alt="" />
+            <img src={logo} alt="Dark Look" />
           </div>
          
         </div>
@@ -73,7 +87,7 @@ let total = 0
                 
 })
                 : 
-                <div className='text-danger  text-center'>There is No Proudct in your Cart</div>
+                <div className='text-danger  text-center'>Your cart is empty</div>
               }
               
               </div>
@@ -84,7 +98,7 @@ let total = 0
                 </div>
               </div>
               <div className="col-12">
-                <button className='btn btn-dark w-100 rounded-0 '><Link style={{textDecoration : 'none' , color : 'white'}} to={'/cart'}>Show Cart</Link></button>
+                <Link className='btn btn-dark w-100 rounded-0' style={{color : 'white'}} to={'/cart'}>Show Cart</Link>
               </div>
             </div>
 

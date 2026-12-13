@@ -36,7 +36,7 @@ function Cart({GetSpaCatofpro , GetSpurl , cat , cart , delpro , delall ,  Chang
       <tr>
         <th>Image</th>
         <th>Product Name</th>
-        <th>Catagory</th>
+        <th>Category</th>
         <th>Quantity</th>
         <th>Unit Price</th>
         <th>Total</th>
@@ -76,7 +76,7 @@ function Cart({GetSpaCatofpro , GetSpurl , cat , cart , delpro , delall ,  Chang
   </div>
     </>
     :
-    <div className='text-danger fs-3 text-uppercase text-center'>There is No Proudct in your Cart</div>
+    <div className='text-danger fs-3 text-uppercase text-center'>Your cart is empty</div>
         }
       </div>
     </div>

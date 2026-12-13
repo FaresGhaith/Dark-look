@@ -39,7 +39,7 @@ function Wishlist({GetSpaCatofpro , GetSpurl , cat , Addtocart , wish , delWish}
 ))}
 </>
             :
-            <div className='text-danger fs-3 text-uppercase text-center'>There is No Proudct in your WishList</div>
+            <div className='text-danger fs-3 text-uppercase text-center'>Your wishlist is empty</div>
             }
           </div>
         </div>

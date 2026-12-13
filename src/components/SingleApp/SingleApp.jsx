@@ -18,13 +18,21 @@ import { useRef, useState } from 'react';
 import { useEffect } from 'react';
 
 function SingleApp({GetSpaCatofpro , GetSpurl , cat , alldata , Addtocart , AddtoWish}) {
-const[pro , SetPro] = useState({})
+const[pro , SetPro] = useState(null)
 let bi = useRef(null)
 let {index} = useParams()
 
 useEffect(()=>{
 SetPro(alldata[index])
-})
+}, [alldata, index])
+
+if(!pro){
+  return (
+    <div className='SingleApp container'>
+      <p style={{padding : '60px 0' , opacity : '0.7'}}>{alldata.length ? 'Product not found.' : 'Loading product...'}</p>
+    </div>
+  )
+}
 
 function ChangeBack(e){
   let old = bi.current.getAttribute('src')
@@ -39,9 +47,9 @@ e.target.setAttribute('src' , old)
       <div className="container">
       <div className="pageHeading">
         <div>
-          <Link to={''} >Prouducts</Link>
+          <Link to={''} >Products</Link>
         </div>
-        <div>Home / <Link style={{fontSize : '18px'}} to={'/shop'}>Prouducts</Link> / <b style={{color : '#fff'}}>{pro.title}</b></div>
+        <div>Home / <Link style={{fontSize : '18px'}} to={'/shop'}>Products</Link> / <b style={{color : '#fff'}}>{pro.title}</b></div>
       </div>
         <div className="row">
           <div className="col-lg-3">
@@ -81,7 +89,7 @@ e.target.setAttribute('src' , old)
                 </div>
                 <div className="info2 container mt-3">
                   <div>
-                    <b>Categrory:</b>
+                    <b>Category:</b>
                     <p>{pro.category}</p>
                   </div>
                   <div>
@@ -89,8 +97,8 @@ e.target.setAttribute('src' , old)
                     <p>{pro.rating}%</p>
                   </div>
                   <div>
-                    <b>Avaliablity:</b>
-                    <p>avaliable</p>
+                    <b>Availability:</b>
+                    <p>available</p>
                   </div>
                 </div>
                 <div className="info3 container mt-3">

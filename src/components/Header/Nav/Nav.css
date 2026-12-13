@@ -118,3 +118,32 @@
         width: 100%;
     }
 }
+.Nav ul li > span.nav-label{
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+@media (max-width : 768px) {
+    .Nav{
+        background-color: var(--dark-color);
+    }
+    .men{
+        background-color: var(--dark-color);
+        border-bottom: 1px solid #262626;
+        color: var(--white-color);
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+    .men svg{
+        font-size: 26px;
+        color: var(--main-color);
+        cursor: pointer;
+    }
+    .Nav ul.active{
+        top: 100%;
+        border-top: 1px solid #262626;
+    }
+}

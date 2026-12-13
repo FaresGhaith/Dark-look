@@ -9,14 +9,17 @@ import 'swiper/css'
 import { Link } from 'react-router-dom'
 import { IoMenu } from "react-icons/io5";
 import { useRef } from 'react'
+import { spcificCat } from '../../Projson'
 
-function Nav({wish }) {
+function Nav({wish , cat , GetSpaCatofpro , GetSpurl }) {
   let ul = useRef(null)
 
 
   function tog(){
     ul.current.classList.toggle('active')
-    
+  }
+  function close(){
+    ul.current.classList.remove('active')
   }
   return (
     <div className='Nav container'>
@@ -24,58 +27,32 @@ function Nav({wish }) {
         <b>Menu</b>
         <IoMenu  onClick={tog}/>
       </div>
-      <ul ref={ul} className='flex g '>
+      <ul ref={ul} className='flex g ' onClick={close}>
         <li>
-          <Link to={''}>Home</Link>
+          <Link to={'/'}>Home</Link>
         </li>
         <li>
-          <a href="#">Collection</a>
+          <Link to={'/shop'}>Collection</Link>
           <div className='Dropdown row'>
             <div className="col-md-3">
               <div className='d-flex flex-column gap-1'>
 
-              <b className='d-block fs-5 mb-2'>Womens</b>
+              <b className='d-block fs-5 mb-2'>Brands</b>
               <div className='d-flex flex-column gap-1'>
-                <a href="#">Unique Feartures </a>
-                <a href="#">Auto Carousel </a>
-                <a href="#">Image Responsive </a>
-                <a href="#">Newslitter Form </a>
-                <a href="#">Four Columns </a>
-                <a href="#">Unique Feartures </a>
-                <a href="#">Newslitter Form </a>
-                <a href="#">Good Typography </a>
+                {spcificCat.map((el, index)=>(
+                  <Link to={'/shop'} key={index} onClick={()=>GetSpaCatofpro(index)}>{el.category}</Link>
+                ))}
               </div>
               </div>
             </div>
             <div className="col-md-3">
               <div className='d-flex flex-column gap-1'>
 
-              <b className='d-block fs-5 mb-2'>Men</b>
+              <b className='d-block fs-5 mb-2'>Categories</b>
               <div className='d-flex flex-column gap-1'>
-                <a href="#">Unique Feartures </a>
-                <a href="#">Auto Carousel </a>
-                <a href="#">Image Responsive </a>
-                <a href="#">Newslitter Form </a>
-                <a href="#">Four Columns </a>
-                <a href="#">Unique Feartures </a>
-                <a href="#">Newslitter Form </a>
-                <a href="#">Good Typography </a>
-              </div>
-              </div>
-            </div>
-            <div className="col-md-3">
-              <div className='d-flex flex-column gap-1'>
-
-              <b className='d-block fs-5 mb-2'>Kid</b>
-              <div className='d-flex flex-column gap-1'>
-                <a href="#">Unique Feartures </a>
-                <a href="#">Auto Carousel </a>
-                <a href="#">Image Responsive </a>
-                <a href="#">Newslitter Form </a>
-                <a href="#">Four Columns </a>
-                <a href="#">Unique Feartures </a>
-                <a href="#">Newslitter Form </a>
-                <a href="#">Good Typography </a>
+                {cat.slice(0, 8).map((el, index)=>(
+                  <Link to={'/shop'} key={index} onClick={()=>GetSpurl(el.url)}>{el.name}</Link>
+                ))}
               </div>
               </div>
             </div>
@@ -104,27 +81,27 @@ function Nav({wish }) {
           </div>
         </li>
         <li>
-          <Link to={'shop'}>Shop</Link>
+          <Link to={'/shop'}>Shop</Link>
         </li>
         <li>
-          <Link to={'blog'}>Blog</Link>
+          <Link to={'/blog'}>Blog</Link>
         </li>
         <li>
-          <a href="#">Pages</a>
+          <span className='nav-label'>Pages</span>
           <div className="Drop_down">
             <div>
-            <Link to={'cart'}>Cart</Link>
-            <Link to={'wish'}>Wishlist(<span>{wish.length}</span>)</Link>
-            <Link to={'/singleproduct/0'}>Prouduct Details Page</Link>
-            <Link to={'/singlepost/0'}>Singel Post</Link>
+            <Link to={'/cart'}>Cart</Link>
+            <Link to={'/wish'}>Wishlist(<span>{wish.length}</span>)</Link>
+            <Link to={'/singleproduct/0'}>Product Details Page</Link>
+            <Link to={'/singlepost/0'}>Single Post</Link>
             </div>
           </div>
         </li>
         <li>
-          <Link to={'about'}>About Us</Link>
+          <Link to={'/about'}>About Us</Link>
         </li>
         <li>
-          <Link to={'contact'}>Contact Us</Link>
+          <Link to={'/contact'}>Contact Us</Link>
         </li>
       </ul>
     </div>

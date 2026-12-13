@@ -15,7 +15,7 @@ function Blog({}) {
     <div className='Blog container'>
       <div className="pageHeading">
         <div>
-          <Link to={''}>Blog</Link>
+          <Link to={'/blog'}>Blog</Link>
         </div>
         <div>Home / <span>Blog</span></div>
       </div>

@@ -2,20 +2,18 @@ import React from 'react'
 import Stars from './Stars';
 import { FaHeart } from "react-icons/fa";
 import { FaCartFlatbedSuitcase } from "react-icons/fa6";
-import {useNavigate} from 'react-router-dom'
-
+import { Link } from 'react-router-dom'
 
 function pro({val , index , Addtocart , AddtoWish}) {
-  const navegate = useNavigate()
   return (
     <div className="product">
 
-<div className='images' onClick={() => navegate(`/singleproduct/${index}`) }>
-      <img src={val.img || val.thumbnail} alt="" className='card-img' />
+    <Link className='images' to={`/singleproduct/${index}`}>
+      <img src={val.img || val.thumbnail} alt={val.title} className='card-img' />
       <img src={val.images[0]} alt="" className='card-img ' />
-    </div>
+    </Link>
     <div className="card-body d-flex flex-column align-items-center justify-conrent-center">
-      <b>{val.title}</b>
+      <Link className='product-title' to={`/singleproduct/${index}`}><b>{val.title}</b></Link>
       <Stars/>
       <p style={{display : 'none'}}>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam eveniet provident magni dolorem blanditiis? Eveniet temporibus exercitationem eius reiciendis neque at nam! Id adipisci natus pariatur doloremque perferendis, minima nihil?</p>
       <p className='m-0 fw-bold'>${val.price}</p>

@@ -110,11 +110,11 @@ function Addtocart(proudct){
   if (!selectedpro){
 
     setCart([...cart , {...proudct , amount: 1} ])
-    toast.success( `Done Add ${proudct.title}`)
+    toast.success(`Added ${proudct.title} to cart`)
   }else{
     Swal.fire({
       title: "Are you sure?",
-      text: `${proudct.title} is already added !`,
+      text: `${proudct.title} is already in your cart.`,
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
@@ -122,7 +122,7 @@ function Addtocart(proudct){
       confirmButtonText: "Add one more"
     }).then((result) => {
       if (result.isConfirmed) {
-        toast.success( `Done Add ${proudct.title}`)
+        toast.success(`Added ${proudct.title} to cart`)
         selectedpro.amount += 1
         setCart([...cart])
         Swal.fire({
@@ -138,7 +138,7 @@ function delpro(index , pro){
   let newArr = cart.filter(el => el.title !== pro.title)
   Swal.fire({
     title: "Are you sure?",
-    text: `You will delete ${pro.title} `,
+    text: `You will delete ${pro.title}.`,
     icon: "warning",
     showCancelButton: true,
     confirmButtonColor: "#3085d6",
@@ -160,7 +160,7 @@ function delpro(index , pro){
 function delall(){
   Swal.fire({
     title: "Are you sure?",
-    text: "You wil delete all products",
+    text: "You will delete all products",
     icon: "warning",
     showCancelButton: true,
     confirmButtonColor: "#3085d6",
@@ -170,7 +170,7 @@ function delall(){
     if (result.isConfirmed) {
       Swal.fire({
         title: "Deleted!",
-        text: "Your products hava been deleted.",
+        text: "Your products have been deleted.",
         icon: "success"
       });
       setCart([])
@@ -182,7 +182,7 @@ function delall(){
 function Changeamount(e , pro){
   pro.amount = +e.target.value
   setCart([...cart])
-  toast.success(`You have ${pro.amount} from ${pro.title} `)
+  toast.success(`Quantity set to ${pro.amount} for ${pro.title}`)
 }
 
 function otherChangeamount(state , el){
@@ -191,12 +191,12 @@ function otherChangeamount(state , el){
 if (state === 'plus'){
   el.amount +=1
   setCart([...cart])
-  toast.success(`You have ${el.amount} from ${el.title} `)
+  toast.success(`Quantity set to ${el.amount} for ${el.title}`)
 }else{
   if(el.amount > 1){
     --el.amount
   setCart([...cart])
-  toast.success(`You have ${el.amount} from ${el.title} `)
+  toast.success(`Quantity set to ${el.amount} for ${el.title}`)
   }else{
     delpro(state , el)
   }
@@ -206,10 +206,10 @@ if (state === 'plus'){
 // Wish
 function AddtoWish(proudct){
 SetWish([...wish , proudct])
-toast.success( `Done Add ${proudct.title}`)
+toast.success(`Added ${proudct.title} to wishlist`)
 }
 function delWish(index , pro){
-  toast.success( `Done Delete ${pro.title}`)
+  toast.success(`Removed ${pro.title} from wishlist`)
 let newArr = wish.filter(el => el.title !== pro.title)
 SetWish(newArr)
 }
@@ -248,11 +248,11 @@ useEffect(()=>{
   const router = createBrowserRouter([
     {
       path: '/', 
-      element: <Layout delpro={delpro} otherChangeamount={otherChangeamount} cart={cart} wish={wish}/>,
+      element: <Layout delpro={delpro} otherChangeamount={otherChangeamount} cart={cart} wish={wish} cat={cat} GetSpaCatofpro={GetSpaCatofpro} GetSpurl={GetSpurl}/>,
      children:[
         {path : '', element:<Home/> ,children: [
           {path : '',element : <Child1  AddtoWish={AddtoWish} alldata={alldata}  Addtocart={Addtocart} />},
-          {path : 'best seller',element : <Child2  AddtoWish={AddtoWish}alldata={alldata} Addtocart={Addtocart} />},
+          {path : 'best-seller',element : <Child2  AddtoWish={AddtoWish}alldata={alldata} Addtocart={Addtocart} />},
            {path : 'featured',element : <Child3 AddtoWish={AddtoWish} alldata={alldata} Addtocart={Addtocart} />}
         ]},
         {path : 'contact',

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import './Shop.css'
 import cat_img from '../../assets/images/left1.jpg'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -46,7 +46,16 @@ if(flexd === 'row'){
   const change = useRef(null)
 
 
-  const ShowData = alldata.map((value , key)=>(
+  const [searchParams] = useSearchParams()
+  const search = (searchParams.get('q') || '').trim()
+  const lowerSearch = search.toLowerCase()
+
+  const filtered = alldata
+    .map((value , key)=>({value , key}))
+    .filter(({value}) => !lowerSearch || (value.title || '').toLowerCase().includes(lowerSearch))
+
+  const ShowData = filtered
+    .map(({value , key})=>(
                  <div key={key}>
                   <Products AddtoWish={AddtoWish} Addtocart={Addtocart}  index={key} val={value}/>
                  </div>
@@ -70,9 +79,9 @@ if(flexd === 'row'){
     <div className='Shop container'>
       <div className="pageHeading">
         <div>
-          <Link to={''} onClick={GetbackData}>Prouducts</Link>
+          <Link to={'/shop'} onClick={GetbackData}>Products</Link>
         </div>
-        <div>Home / <span>Prouducts</span></div>
+        <div>Home / <span>Products</span></div>
       </div>
       <div className="container">
         <div className="row mt-5">
@@ -83,10 +92,10 @@ if(flexd === 'row'){
               </div>
                 <div class="cat-list">
                    {spcificCat.map((el,index)=>(
-                    <a  href="#" key={index} onClick={e=>GetSpaCatofpro(index)}>{el.category} </a>
+                    <Link  to={'/shop'} key={index} onClick={e=>GetSpaCatofpro(index)}>{el.category} </Link>
                    ))}
                    {cat.map((el,index)=>(
-                    <a href="#" key={index} onClick={e=>GetSpurl(el.url)}>{el.name}</a>
+                    <Link to={'/shop'} key={index} onClick={e=>GetSpurl(el.url)}>{el.name}</Link>
                    ))}
                 </div>
                                
@@ -144,6 +153,7 @@ if(flexd === 'row'){
               </div>
             </div>
             <div className="container mt-3">
+              {search && <p className='search-note'>Showing {filtered.length} result{filtered.length === 1 ? '' : 's'} for &quot;{search}&quot;</p>}
               <div className="row box"ref={change}>
                 {ShowData}
                 

@@ -59,7 +59,7 @@ function Child2({alldata , Addtocart , AddtoWish}) {
       {alldata.slice(10 , 20).map((val , key)=>(
 
 <SwiperSlide key={key} >
-  <Products AddtoWish={AddtoWish} Addtocart={Addtocart} index={key} val={val}/>
+  <Products AddtoWish={AddtoWish} Addtocart={Addtocart} index={key + 10} val={val}/>
 </SwiperSlide>
 ))}
 

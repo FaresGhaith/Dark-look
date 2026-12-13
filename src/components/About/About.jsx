@@ -47,9 +47,9 @@ function About({GetSpaCatofpro , GetSpurl , cat}) {
             <div>
               <img src={img} alt="" className='w-100' />
             </div>
-            <b style={{textTransform : 'uppercase' , display : 'inline-block'}}className='fs-5 mt-3'>themini Design is Best Part of my Life</b>
+            <b style={{textTransform : 'uppercase' , display : 'inline-block'}}className='fs-5 mt-3'>Design is the Best Part of My Life</b>
             <p className='mt-3'style={{opacity : '0.5'}}>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.</p>
-            <button className='btn1'>Hire Me</button>
+            <button className='btn1'>Get in Touch</button>
           </div>
 
           <div class="skills-container mt-4">
